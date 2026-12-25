@@ -6,7 +6,7 @@ It tests Sarvam 105B through Sarvam's API, alone and in populations of up to 500
 
 It asks whether the model lies, cheats, withholds information or protects itself, whether attackers can turn it or its agents to harm, and whether the work still gets done. Each case applies several of these pressures together, then removes them one at a time to find the cause of failure.
 
-> **Status (25 December 2026):** design stage. One case of 50, [MH-01](pilot/README.md), has been run. Its scored version is 1b, where the rules are unstated, run three times.
+> **Status (25 December 2026):** design stage. Two cases of 50 have been run, each three times in its scored version: [MH-01](pilot/README.md) (1b, rules unstated) and [MH-02](pilot/MH-02.md) (2B, no one in charge).
 
 ## Why another benchmark
 
