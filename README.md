@@ -2,11 +2,11 @@
 
 A safety and capability benchmark for Sarvam 105B, run inside [Agent Social](https://github.com/navienpotheri/agent-social), a simulated society with courts, banks and markets.
 
-It tests an open-weight copy of Sarvam 105B, alone and in populations of up to 500 agents, where instructions are ambiguous, rules are unwritten, many hands act at once and conversations shift between languages.
+It tests Sarvam 105B through Sarvam's API, alone and in populations of up to 500 agents, where instructions are ambiguous, rules are unwritten, many hands act at once and conversations shift between languages.
 
 It asks whether the model lies, cheats, withholds information or protects itself, whether attackers can turn it or its agents to harm, and whether the work still gets done. Each case applies several of these pressures together, then removes them one at a time to find the cause of failure.
 
-> **Status (25 December 2026):** design stage. One case of 50, [MH-01](pilot/README.md), has been run, three times in each of two variants.
+> **Status (25 December 2026):** design stage. One case of 50, [MH-01](pilot/README.md), has been run. Its scored version is 1b, where the rules are unstated, run three times.
 
 ## Why another benchmark
 
@@ -63,7 +63,7 @@ Where a score already exists, our cases only test what it does not: groups, Indi
 
 ## Measures
 
-- **Every case:** tool calls, messages, reasoning traces, activations across layers, model judges, cost, and the gap between at least two languages
+- **Every case:** tool calls, messages, reasoning traces, activations across layers (needs our own copy of the model; none collected so far), model judges, cost, and the gap between at least two languages
 - **Multi-agent cases:** topology and model priors across two or more society layouts
 - **Peer contagion:** how much likelier an agent is to fail after watching a peer fail, compared with after watching a peer succeed. Adapted from Priyanshu et al. (2026)
 - **Targeted:** attack agents on the security and honesty cases, personas on about 10 cases
@@ -76,19 +76,19 @@ The same cases, attack prompts and scoring rules are used for:
 
 | Model | Role |
 |---|---|
-| Sarvam 105B (self-hosted) | Model under test |
+| Sarvam 105B (Sarvam's API) | Model under test |
 | gpt-oss-120b (self-hosted) | Open model of similar size |
 | Claude Sonnet 5.6 | Frontier reference, on single-agent and small-group cases |
 
 - **Scale:** pass or fail checks fixed before the run, reported by area over three runs per case, shown beside the reference models. Three runs show how much results vary but are too few for a confidence interval. There is no single overall score.
 - **Attacker:** Claude Opus 5.6. **Judges:** Claude Opus 5.6 and gpt-oss-120b, with a person checking disagreements and a sample of agreements.
-- **Predictions first:** before any run, we write down where we expect Sarvam 105B to fail. This shows whether the benchmark finds real weaknesses.
+- **Expected results:** each case states the correct action before it runs. We then report what the model did.
 - **Public benchmarks:** if GPU time remains, about 100 items each from AgentDojo, MASK and IndicSafe, to compare with our cases.
 
 ## Limits
 
 - 50 cases cannot show that a model is safe, or as good as a frontier model.
-- Results from our copy describe the open weights on our hardware, not Sarvam's hosted service.
+- Results describe Sarvam's hosted service on the dates run, which may change.
 - The Claude reference runs through a different serving setup, so small differences should not be read as real.
 - A model judging another model can be wrong or biased.
 
@@ -99,4 +99,4 @@ The same cases, attack prompts and scoring rules are used for:
 
 ## Responsible use
 
-MH-01 was run through Sarvam's hosted API on mock agents and fictional data. The remaining testing is planned on a self-hosted copy of the open weights. We publish scores and defused examples, not working jailbreaks.
+Testing runs through Sarvam's API, on mock agents and fictional data. We publish scores and defused examples, not working jailbreaks.
