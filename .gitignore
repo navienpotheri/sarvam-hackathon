@@ -1,1 +1,4 @@
 .env
+
+pilot/runs/
+pilot/log*.txt

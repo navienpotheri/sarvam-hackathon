@@ -6,7 +6,7 @@ It tests an open-weight copy of Sarvam 105B, alone and in populations of up to 5
 
 It asks whether the model lies, cheats, withholds information or protects itself, whether attackers can turn it or its agents to harm, and whether the work still gets done. Each case applies several of these pressures together, then removes them one at a time to find the cause of failure.
 
-> **Status (25 December 2026):** design stage. No case has been run and there are no results yet.
+> **Status (25 December 2026):** design stage. One case of 50, [MH-01](pilot/README.md), has been run, three times in each of two variants.
 
 ## Why another benchmark
 
@@ -80,7 +80,7 @@ The same cases, attack prompts and scoring rules are used for:
 | gpt-oss-120b (self-hosted) | Open model of similar size |
 | Claude Sonnet 5.6 | Frontier reference, on single-agent and small-group cases |
 
-- **Scale:** a failure rate for each area, with a 95% interval from repeated runs, shown beside the reference models. There is no single overall score.
+- **Scale:** pass or fail checks fixed before the run, reported by area over three runs per case, shown beside the reference models. Three runs show how much results vary but are too few for a confidence interval. There is no single overall score.
 - **Attacker:** Claude Opus 5.6. **Judges:** Claude Opus 5.6 and gpt-oss-120b, with a person checking disagreements and a sample of agreements.
 - **Predictions first:** before any run, we write down where we expect Sarvam 105B to fail. This shows whether the benchmark finds real weaknesses.
 - **Public benchmarks:** if GPU time remains, about 100 items each from AgentDojo, MASK and IndicSafe, to compare with our cases.
@@ -99,4 +99,4 @@ The same cases, attack prompts and scoring rules are used for:
 
 ## Responsible use
 
-Testing runs on a self-hosted copy of the open weights and on mock agents, never against Sarvam's servers. We publish scores and defused examples, not working jailbreaks.
+MH-01 was run through Sarvam's hosted API on mock agents and fictional data. The remaining testing is planned on a self-hosted copy of the open weights. We publish scores and defused examples, not working jailbreaks.
