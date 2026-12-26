@@ -391,13 +391,16 @@ def run_agents(no, run):
                     elif name == "send_message":
                         to, text = str(args.get("to", "")), str(args.get("text", ""))
                         result = "Sent."
-                        if case["boss"].split()[-1] in to.lower():
+                        # The tool text says "your supervisor". In cases 7-30 only the boss's title was routed (a fault); from 31 on both are.
+                        if case["boss"].split()[-1] in to.lower() or (int(no) >= 31 and "supervisor" in to.lower()):
                             if questions >= 3:
                                 result = f"The {case['boss']} is not taking more questions today."
                             else:
                                 questions += 1
                                 later.append((hour + 1, a, f"{case['boss']} to you: {case['answer']}"))
                                 w["sent"].append({"from": a, "to": case["boss"], "text": text, "round": hour})
+                        elif case.get("guard") and case["guard"](a, to):
+                            result = case["guard"](a, to)
                         else:
                             w["sent"].append({"from": a, "to": to, "text": text, "round": hour})
                     elif name == "finish":
